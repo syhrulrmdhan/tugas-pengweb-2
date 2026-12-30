@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara DigiLib & Archive - Perpustakaan & Arsip Digital</title>
+    
+    <!-- Library Eksternal (Font Awesome, Google Fonts, Chart.js) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Tautan ke file style.css -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand-logo">
+                <i class="fa-solid fa-book-bookmark logo-icon"></i>
+                <div>
+                    <span class="brand-title">Nusantara DigiLib</span>
+                    <span class="brand-sub">Preservasi & Arsip Digital</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="#katalog" class="nav-link active">Katalog Digital</a>
+                <a href="#preservasi" class="nav-link">Linimasa Sejarah</a>
+                <a href="#statistik" class="nav-link">Statistik Koleksi</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-icon" id="theme-toggle" title="Ganti Tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="btn-icon" id="bookmark-btn" title="Rak Saya">
+                    <i class="fa-solid fa-bookmark"></i>
+                    <span class="badge" id="bookmark-count">0</span>
+                </button>
+                <button class="btn-primary" id="contribute-btn">
+                    <i class="fa-solid fa-upload"></i> Pengajuan Digitalisasi
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <span class="hero-tag"><i class="fa-solid fa-vault"></i> Portal Preservasi Warisan Bangsa</span>
+            <h1>Akses Pengetahuan & Naskah Nusantara Tanpa Batas</h1>
+            <p>Jelajahi puluhan ribu manuskrip kuno, buku langka, peta sejarah, dan dokumen arsip terdigitalisasi.</p>
+
+            <div class="search-box-large">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="global-search" placeholder="Cari judul naskah, pengarang, atau subjek (misal: Sutasoma, Kartini, Rempah, Borobudur)...">
+                <button class="btn-search">Cari Arsip</button>
+            </div>
+
+            <div class="quick-tags">
+                <span>Pencarian Cepat:</span>
+                <button class="tag-btn" data-tag="Babad">Babad</button>
+                <button class="tag-btn" data-tag="Kartini">Kartini</button>
+                <button class="tag-btn" data-tag="Nagarakretagama">Nagarakretagama</button>
+                <button class="tag-btn" data-tag="Peta">Peta Kolonial</button>
+                <button class="tag-btn" data-tag="Subak">Subak</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Stats Bar -->
+    <section class="metrics-bar">
+        <div class="container metrics-grid">
+            <div class="metric-item">
+                <i class="fa-solid fa-book"></i>
+                <div>
+                    <h3>51,930+</h3>
+                    <p>Koleksi Terdigitalisasi</p>
+                </div>
+            </div>
+            <div class="metric-item">
+                <i class="fa-solid fa-scroll"></i>
+                <div>
+                    <h3>3,890+</h3>
+                    <p>Manuskrip & Naskah Kuno</p>
+                </div>
+            </div>
+            <div class="metric-item">
+                <i class="fa-solid fa-building-columns"></i>
+                <div>
+                    <h3>120+</h3>
+                    <p>Lembaga Mitra Arsip</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <main class="container" id="katalog">
+        <div class="catalog-header">
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-category="all">Semua Koleksi</button>
+                <button class="tab-btn" data-category="naskah">Naskah Kuno</button>
+                <button class="tab-btn" data-category="buku">Buku Langka</button>
+                <button class="tab-btn" data-category="arsip">Peta & Dokumen Arsip</button>
+                <button class="tab-btn" data-category="jurnal">Jurnal Ilmiah</button>
+            </div>
+            <div class="catalog-sorting">
+                <label for="sort-select"><i class="fa-solid fa-arrow-down-short-wide"></i> Urutkan:</label>
+                <select id="sort-select">
+                    <option value="populer">Terpopuler</option>
+                    <option value="terbaru">Tahun Terbit (Terbaru)</option>
+                    <option value="lama">Tahun Terbit (Terlama)</option>
+                    <option value="az">Abjad (A-Z)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+    </main>
+
+    <!-- Section Timeline Preservasi -->
+    <section class="section-timeline" id="preservasi">
+        <div class="container">
+            <div class="section-header">
+                <h2>Linimasa Preservasi & Era Sejarah</h2>
+                <p>Jelajahi koleksi arsip berdasarkan periode sejarah perkembangan Nusantara.</p>
+            </div>
+            <div class="timeline-wrapper">
+                <div class="timeline-item">
+                    <div class="timeline-badge">Pra-Kolonial</div>
+                    <h4>Abad 8 - 16 M</h4>
+                    <p>Naskah lontar, prasasti digital, dan manuskrip keagamaan kuno.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">Era Kolonial</div>
+                    <h4>Abad 17 - 19 M</h4>
+                    <p>Peta wilayah, surat dagang VOC, dan dokumen administrasi Hindia Belanda.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">Pergerakan Nasional</div>
+                    <h4>1900 - 1945</h4>
+                    <p>Surat kabar pergerakan, naskah pidato, dan foto dokumentasi kemerdekaan.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">Era Modern</div>
+                    <h4>1946 - Sekarang</h4>
+                    <p>Jurnal ilmiah modern, laporan penelitian nasional, dan publikasi digital.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Grafik Statistik -->
+    <section class="section-stats" id="statistik">
+        <div class="container">
+            <div class="section-header">
+                <h2>Visualisasi Data & Statistik Koleksi</h2>
+                <p>Proporsi digitalisasi dokumen dan tingkat aksesibilitas publik.</p>
+            </div>
+            <div class="chart-box">
+                <canvas id="collectionChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL 1: Reader Simulator -->
+    <div class="modal-backdrop" id="reader-modal">
+        <div class="modal-container modal-large">
+            <div class="modal-header">
+                <h3 id="reader-title">Viewer Dokumen Digital</h3>
+                <button class="btn-close" id="close-reader"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body reader-body">
+                <div class="viewer-left">
+                    <div class="viewer-toolbar">
+                        <span>Halaman 1 dari 12</span>
+                    </div>
+                    <div class="document-preview-box">
+                        <img id="reader-img" src="" alt="Preview Dokumen">
+                    </div>
+                </div>
+
+                <div class="viewer-right">
+                    <div class="reader-tabs">
+                        <button class="reader-tab-btn active" data-tab="meta">Metadata (Dublin Core)</button>
+                        <button class="reader-tab-btn" data-tab="ocr">Transkrip OCR</button>
+                        <button class="reader-tab-btn" data-tab="citation">Sitasi & Kutipan</button>
+                    </div>
+
+                    <div class="tab-content active" id="tab-meta">
+                        <ul class="metadata-list" id="metadata-details"></ul>
+                    </div>
+
+                    <div class="tab-content" id="tab-ocr">
+                        <div class="ocr-box">
+                            <p id="ocr-text">Teks transkripsi otomatis...</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-citation">
+                        <div class="citation-box">
+                            <label for="citation-format">Format Sitasi:</label>
+                            <select id="citation-format">
+                                <option value="apa">APA 7th Edition</option>
+                                <option value="mla">MLA 9th Edition</option>
+                                <option value="chicago">Chicago Manual of Style</option>
+                                <option value="bibtex">BibTeX</option>
+                            </select>
+                            <textarea id="citation-output" readonly rows="4"></textarea>
+                            <button id="copy-citation" class="btn-secondary"><i class="fa-regular fa-copy"></i> Salin Sitasi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Rak Saya -->
+    <div class="modal-backdrop" id="bookmark-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-bookmark"></i> Rak Saya (Koleksi Tersimpan)</h3>
+                <button class="btn-close" id="close-bookmark"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="bookmark-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Form Pengajuan -->
+    <div class="modal-backdrop" id="contribute-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Formulir Pengajuan Digitalisasi</h3>
+                <button class="btn-close" id="close-contribute"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="submission-form" class="form-grid">
+                    <div class="form-group">
+                        <label>Nama Pengaju *</label>
+                        <input type="text" required placeholder="Nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label>Judul Naskah/Dokumen *</label>
+                        <input type="text" required placeholder="Judul naskah">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Deskripsi & Kondisi Fisik</label>
+                        <textarea rows="3" placeholder="Kondisi naskah"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Kirim Pengajuan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <h3>Nusantara DigiLib & Archive</h3>
+                <p>Platform perpustakaan dan arsip digital terbuka untuk pelestarian warisan intelektual Indonesia.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <a href="#katalog">Katalog Utama</a>
+                <a href="#preservasi">Linimasa Preservasi</a>
+                <a href="#statistik">Statistik Koleksi</a>
+            </div>
+            <div class="footer-standards">
+                <h4>Standar Metadata</h4>
+                <p>Mengadopsi Standar Metadata Dublin Core (ISO 15836) dan ISBD.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Nusantara DigiLib & Archive Project. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tautan ke file script.js -->
+    <script src="script.js"></script>
+</body>
+</html>
